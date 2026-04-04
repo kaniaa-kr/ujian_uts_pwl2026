@@ -1,0 +1,14 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Mahasiswa {
+  id   Int    @id @default(autoincrement())
+  nama String
+  nim  String
+}

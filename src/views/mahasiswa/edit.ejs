@@ -1,0 +1,48 @@
+<div class="bg-white p-6 rounded-2xl shadow max-w-lg">
+  <h2 class="text-xl font-bold mb-6 text-gray-700">✏️ Edit Mahasiswa</h2>
+
+  <form onsubmit="return validateForm()" action="/mahasiswa/update/<%= mhs.id %>" method="POST" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-600 mb-1">Nama</label>
+      <input
+        name="nama"
+        value="<%= mhs.nama %>"
+        class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400"
+      />
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-600 mb-1">NIM</label>
+      <input
+        name="nim"
+        value="<%= mhs.nim %>"
+        class="w-full p-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-yellow-400"
+      />
+    </div>
+    <div class="flex gap-3 pt-2">
+      <button type="submit"
+        class="bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-2 rounded-xl font-semibold transition">
+        🔄 Update
+      </button>
+      <a href="/mahasiswa"
+        class="bg-gray-400 hover:bg-gray-500 text-white px-6 py-2 rounded-xl font-semibold transition">
+        ← Kembali
+      </a>
+    </div>
+  </form>
+</div>
+
+<script>
+  function validateForm() {
+    const nama = document.querySelector('input[name="nama"]').value.trim();
+    const nim = document.querySelector('input[name="nim"]').value.trim();
+    if (!nama || !nim) {
+      Swal.fire({
+        icon: 'error',
+        title: 'Oops...',
+        text: 'Nama dan NIM wajib diisi!',
+      });
+      return false;
+    }
+    return true;
+  }
+</script>
